@@ -263,6 +263,18 @@
       margin-top: 10px;
     }
 
+    .sticky-content ul{
+      display: none;
+    }
+
+    .sticky-img-bx{
+      margin: 0rem 0 0;
+    }
+
+    .sticky-content p{
+      margin: 1rem 0 1rem;
+    }
+
 }
 
 @media screen and (max-width: 580px){
