@@ -95,21 +95,19 @@
 
                     <div class="form-group">
 
-                        <label>Project Type</label>
+                        <label for="quoteProjectType">Project Type</label>
 
                         <div class="input-box">
-                            <!-- <i class="fa-solid fa-screwdriver-wrench"></i> -->
-
-                            <select required>
+                            <select id="quoteProjectType" name="projectType" required>
                                 <option value="">Select Project</option>
-                                <option>Roofing</option>
-                                <option>Windows & Doors</option>
-                                <option>HVAC</option>
-                                <option>Kitchen Remodeling</option>
-                                <option>Bathroom Remodeling</option>
-                                <option>Solar</option>
-                                <option>Flooring</option>
-                                <option>Home Exterior</option>
+                                <option value="Roofing">Roofing</option>
+                                <option value="Windows & Doors">Windows & Doors</option>
+                                <option value="HVAC">HVAC</option>
+                                <option value="Kitchen Remodeling">Kitchen Remodeling</option>
+                                <option value="Bathroom Remodeling">Bathroom Remodeling</option>
+                                <option value="Solar">Solar</option>
+                                <option value="Flooring">Flooring</option>
+                                <option value="Home Exterior">Home Exterior</option>
                             </select>
                         </div>
 
@@ -119,14 +117,16 @@
 
                     <div class="form-group">
 
-                        <label>Property Details</label>
+                        <label for="quotePropertyDetails">Property Details</label>
 
                         <div class="input-box">
-                            <!-- <i class="fa-solid fa-house"></i> -->
-
                             <textarea
-                            placeholder="Describe your project or property details..."
-                            required maxlength="150"></textarea>
+                                id="quotePropertyDetails"
+                                name="propertyDetails"
+                                placeholder="Describe your project or property details..."
+                                required
+                                maxlength="150"
+                            ></textarea>
                         </div>
 
                     </div>
@@ -135,15 +135,16 @@
 
                     <div class="form-group">
 
-                        <label>Zip Code</label>
+                        <label for="quoteZipCode">Zip Code</label>
 
                         <div class="input-box">
-                            <!-- <i class="fa-solid fa-location-dot"></i> -->
-
                             <input
-                            type="text"
-                            placeholder="Enter Zip Code"
-                            required>
+                                id="quoteZipCode"
+                                name="zipCode"
+                                type="text"
+                                placeholder="Enter Zip Code"
+                                required
+                            >
                         </div>
 
                     </div>
@@ -152,17 +153,15 @@
 
                     <div class="form-group">
 
-                        <label>Budget Range</label>
+                        <label for="quoteBudget">Budget Range</label>
 
                         <div class="input-box">
-                            <!-- <i class="fa-solid fa-wallet"></i> -->
-
-                            <select required>
+                            <select id="quoteBudget" name="budget" required>
                                 <option value="">Select Budget</option>
-                                <option>$1,000 - $5,000</option>
-                                <option>$5,000 - $10,000</option>
-                                <option>$10,000 - $20,000</option>
-                                <option>$20,000+</option>
+                                <option value="$1,000 - $5,000">$1,000 - $5,000</option>
+                                <option value="$5,000 - $10,000">$5,000 - $10,000</option>
+                                <option value="$10,000 - $20,000">$10,000 - $20,000</option>
+                                <option value="$20,000+">$20,000+</option>
                             </select>
                         </div>
 
@@ -172,15 +171,16 @@
 
                     <div class="form-group">
 
-                        <label>Contact Information</label>
+                        <label for="quoteFullName">Contact Information</label>
 
                         <div class="input-box">
-                            <!-- <i class="fa-solid fa-user"></i> -->
-
                             <input
-                            type="text"
-                            placeholder="Full Name"
-                            required>
+                                id="quoteFullName"
+                                name="fullName"
+                                type="text"
+                                placeholder="Full Name"
+                                required
+                            >
                         </div>
 
                     </div>
@@ -188,12 +188,13 @@
                     <div class="form-group">
 
                         <div class="input-box">
-                            <!-- <i class="fa-solid fa-envelope"></i> -->
-
                             <input
-                            type="email"
-                            placeholder="Email Address"
-                            required>
+                                id="quoteEmail"
+                                name="email"
+                                type="email"
+                                placeholder="Email Address"
+                                required
+                            >
                         </div>
 
                     </div>
@@ -201,14 +202,56 @@
                     <div class="form-group">
 
                         <div class="input-box">
-                            <!-- <i class="fa-solid fa-phone"></i> -->
-
                             <input
-                            type="tel"
-                            placeholder="Phone Number"
-                            required>
+                                id="quotePhone"
+                                name="phone"
+                                type="tel"
+                                placeholder="Phone Number"
+                                required
+                            >
                         </div>
 
+                    </div>
+
+                    <!-- CLEAR DISCLOSURE: WHO MAY CONTACT THE HOMEOWNER -->
+
+                    <div class="form-group">
+                        <div class="quote-disclosure-box" role="note" aria-label="Quote contact disclosure">
+                            <strong>Who may contact you:</strong>
+                            By submitting this request, you understand that <strong>Home Revivo</strong> and up to a limited number of <strong>local home improvement contractors or service providers</strong> matched to your selected project and zip code may contact you by phone, SMS/text message, or email to provide quotes or schedule consultations. Consent is not required as a condition of purchasing any goods or services. See our <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a>.
+                        </div>
+                    </div>
+
+                    <!-- SEPARATE REQUIRED QUOTE CONTACT CONSENT CHECKBOX -->
+
+                    <div class="form-group">
+                        <label class="quote-consent-label" for="quoteConsent">
+                            <input
+                                type="checkbox"
+                                id="quoteConsent"
+                                name="quoteContactConsent"
+                                required
+                            >
+                            <span>
+                                <strong>Quote Contact Consent *:</strong> I agree to be contacted by Home Revivo and matched local home improvement professionals regarding my project quote request using the phone number or email address provided.
+                            </span>
+                        </label>
+                        <small class="quote-consent-error" id="quoteConsentError"></small>
+                    </div>
+
+                    <!-- SEPARATE OPTIONAL UPDATES CHECKBOX -->
+
+                    <div class="form-group">
+                        <label class="quote-consent-label quote-consent-optional" for="quoteMarketingConsent">
+                            <input
+                                type="checkbox"
+                                id="quoteMarketingConsent"
+                                name="marketingConsent"
+                            >
+                            <span>
+                                <strong>Optional Updates:</strong> Send me occasional home renovation guides, seasonal offers, and Home Revivo updates. You can opt out anytime.
+                            </span>
+                        </label>
                     </div>
 
                     <!-- BUTTON -->
@@ -228,8 +271,6 @@
             </div>
 
             </div>
-
-            
 
         </div>
 

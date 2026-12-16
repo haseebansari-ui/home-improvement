@@ -63,31 +63,52 @@ window.addEventListener("scroll", () => {
 
 // FORM SUBMIT
 
-const quoteForm = document.getElementById("quoteForm");
-const successMessage = document.getElementById("successMessage");
+(() => {
+  document.addEventListener("DOMContentLoaded", () => {
+    const quoteForm = document.getElementById("quoteForm");
+    if (!quoteForm) return;
 
-if (quoteForm) {
+    const successMessage = document.getElementById("successMessage");
+    const consentCheckbox = document.getElementById("quoteConsent");
+    const consentError = document.getElementById("quoteConsentError");
 
-    quoteForm.addEventListener("submit", function (e) {
-        console.log(e);
-        
+    if (consentCheckbox && consentError) {
+      consentCheckbox.addEventListener("change", () => {
+        if (consentCheckbox.checked) {
+          consentError.textContent = "";
+        }
+      });
+    }
 
-        // STOP PAGE RELOAD
-        e.preventDefault();
+    quoteForm.addEventListener("submit", (e) => {
+      e.preventDefault();
 
-        // SHOW SUCCESS MESSAGE
+      if (consentCheckbox && !consentCheckbox.checked) {
+        if (consentError) {
+          consentError.textContent = "Please check the quote contact consent box before submitting.";
+        }
+        if (successMessage) {
+          successMessage.style.display = "none";
+        }
+        consentCheckbox.focus();
+        return;
+      }
+
+      if (consentError) {
+        consentError.textContent = "";
+      }
+
+      if (successMessage) {
         successMessage.style.display = "block";
+      }
 
-        // RESET FORM
-        quoteForm.reset();
+      quoteForm.reset();
 
-        // HIDE MESSAGE AFTER 4 SEC
+      if (successMessage) {
         setTimeout(() => {
-
-            successMessage.style.display = "none";
-
+          successMessage.style.display = "none";
         }, 4000);
-
+      }
     });
-
-}
+  });
+})();
