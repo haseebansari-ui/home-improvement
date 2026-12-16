@@ -95,7 +95,7 @@
 
                     <div class="form-group">
 
-                        <label for="quoteProjectType">Project Type</label>
+                        <label for="quoteProjectType">Select service category</label>
 
                         <div class="input-box">
                             <select id="quoteProjectType" name="projectType" required>
@@ -174,13 +174,28 @@
                         <label for="quoteFullName">Contact Information</label>
 
                         <div class="input-box">
-                            <input
-                                id="quoteFullName"
-                                name="fullName"
-                                type="text"
-                                placeholder="Full Name"
-                                required
-                            >
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <input
+                                    id="quoteFullName"
+                                    name="first"
+                                    type="text"
+                                    placeholder="First Name"
+                                    required
+                                    >   
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <input
+                                    id="quoteFullName"
+                                    name="lastName"
+                                    type="text"
+                                    placeholder="Last Name"
+                                    required
+                                    >   
+                                </div>
+                            </div>
+                            
                         </div>
 
                     </div>
@@ -206,7 +221,7 @@
                                 id="quotePhone"
                                 name="phone"
                                 type="tel"
-                                placeholder="Phone Number"
+                                placeholder="+1 (202) 555-0123"
                                 required
                             >
                         </div>
